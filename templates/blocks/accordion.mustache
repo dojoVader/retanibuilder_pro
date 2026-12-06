@@ -1,0 +1,39 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retani_pro/blocks/accordion
+
+    Accordion.
+
+    Example context (json):
+    {"p": {"title": ""}, "group": "a1", "items": [{"title": "One", "body": "Text", "open": true}]}
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<div class="rpb-section">
+    {{#p.title}}<h2 class="rpb-section-title">{{p.title}}</h2>{{/p.title}}
+    <div class="rpb-accordion">
+        {{#items}}
+        <details class="rpb-acc-item" {{#group}}name="{{group}}"{{/group}} {{#open}}open{{/open}}>
+            <summary class="rpb-acc-head">{{title}}</summary>
+            <div class="rpb-acc-body rpb-prose">{{body}}</div>
+        </details>
+        {{/items}}
+    </div>
+</div>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}

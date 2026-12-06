@@ -1,0 +1,40 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retani_pro/blocks/countdown
+
+    Countdown.
+
+    Example context (json):
+    {"p": {"title": "Closes in", "endtext": "Closed", "cta": "Enrol"}, "href": "#", "center": true, "target": 0, "ended": false, "invalid": false, "datelabel": "", "parts": [{"unit": "days", "value": "01", "label": "days"}]}
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<div class="rpb-countdown {{#center}}is-center{{/center}}" data-rpb-pro="countdown" data-target="{{target}}">
+    {{#p.title}}<h2 class="rpb-section-title">{{p.title}}</h2>{{/p.title}}
+    {{#invalid}}<p class="rpb-mutedc">{{#str}} countdowninvalid, local_retani_pro {{/str}}</p>{{/invalid}}
+    {{^invalid}}
+    <div class="rpb-countdown-parts" data-region="parts" {{#ended}}hidden{{/ended}} role="timer" aria-label="{{datelabel}}">
+        {{#parts}}<div class="rpb-countdown-part"><span class="rpb-countdown-value rpb-mono" data-unit="{{unit}}">{{value}}</span><span class="rpb-mutedc rpb-small">{{label}}</span></div>{{/parts}}
+    </div>
+    <p class="rpb-countdown-end" data-region="ended" {{^ended}}hidden{{/ended}}>{{p.endtext}}</p>
+    {{#datelabel}}<p class="rpb-mutedc rpb-small">{{datelabel}}</p>{{/datelabel}}
+    {{/invalid}}
+    {{#p.cta}}{{#href}}<div class="rpb-buttonrow {{#center}}is-center{{/center}}"><a class="rpb-cbtn is-primary" href="{{href}}">{{p.cta}}</a></div>{{/href}}{{/p.cta}}
+</div>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}

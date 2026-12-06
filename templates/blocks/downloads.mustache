@@ -1,0 +1,40 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retani_pro/blocks/downloads
+
+    Downloads.
+
+    Example context (json):
+    {"p": {"title": "Files"}, "items": [{"label": "Handbook", "href": "#", "note": "PDF", "ext": "PDF"}]}
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<div class="rpb-section">
+    {{#p.title}}<h2 class="rpb-section-title rpb-h-s">{{p.title}}</h2>{{/p.title}}
+    <ul class="rpb-downloads">
+        {{#items}}
+        <li>{{#href}}<a class="rpb-download" href="{{href}}">{{/href}}{{^href}}<span class="rpb-download">{{/href}}
+            <span class="rpb-download-ext rpb-mono" aria-hidden="true">{{ext}}</span>
+            <span class="rpb-download-text"><strong>{{label}}</strong>{{#note}}<span class="rpb-mutedc rpb-small">{{note}}</span>{{/note}}</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+        {{#href}}</a>{{/href}}{{^href}}</span>{{/href}}</li>
+        {{/items}}
+    </ul>
+</div>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}

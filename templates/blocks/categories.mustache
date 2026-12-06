@@ -1,0 +1,42 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retani_pro/blocks/categories
+
+    Course categories.
+
+    Example context (json):
+    {"p": {"title": "Subjects"}, "cols": 3, "showcount": true, "hasitems": true, "items": [{"name": "Arts", "url": "#", "count": 3, "desc": "", "art": ""}]}
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<div class="rpb-section">
+    {{#p.title}}<h2 class="rpb-section-title">{{p.title}}</h2>{{/p.title}}
+    {{#hasitems}}
+    <ul class="rpb-pgrid rpb-pcols-{{cols}}">
+        {{#items}}
+        <li><a class="rpb-catcard" href="{{url}}">
+            <img src="{{art}}" alt="" class="rpb-catcard-art">
+            <span class="rpb-catcard-text"><strong>{{name}}</strong>{{#showcount}}<span class="rpb-mutedc rpb-small">{{#str}} coursecount, local_retani_pro, {{count}} {{/str}}</span>{{/showcount}}{{#desc}}<span class="rpb-small">{{desc}}</span>{{/desc}}</span>
+        </a></li>
+        {{/items}}
+    </ul>
+    {{/hasitems}}
+    {{^hasitems}}<p class="rpb-mutedc">{{#str}} nocategories, local_retani_pro {{/str}}</p>{{/hasitems}}
+</div>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}

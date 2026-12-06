@@ -1,0 +1,36 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retani_pro/blocks/steps
+
+    Steps.
+
+    Example context (json):
+    {"p": {"title": "How"}, "isrow": true, "items": [{"n": 1, "title": "Sign up", "text": "Text"}]}
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<div class="rpb-section">
+    {{#p.title}}<h2 class="rpb-section-title">{{p.title}}</h2>{{/p.title}}
+    <ol class="rpb-steps {{#isrow}}is-row{{/isrow}}">
+        {{#items}}
+        <li class="rpb-step"><span class="rpb-step-n" aria-hidden="true">{{n}}</span><div><h3 class="rpb-card-title">{{title}}</h3>{{#text}}<p class="rpb-prose rpb-mutedc">{{text}}</p>{{/text}}</div></li>
+        {{/items}}
+    </ol>
+</div>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}

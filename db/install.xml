@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/retani_pro/db" VERSION="20261205" COMMENT="XMLDB file for Retani Pro"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="local_retani_pro_schedule" COMMENT="Scheduled publish and unpublish times of builder pages">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="pageid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="local_retanipage_builder_page id"/>
+        <FIELD NAME="publishat" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Publish the working copy at this time"/>
+        <FIELD NAME="unpublishat" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Return the page to draft at this time"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="pageid" TYPE="foreign-unique" FIELDS="pageid" REFTABLE="local_retanipage_builder_page" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="publishat" UNIQUE="false" FIELDS="publishat"/>
+        <INDEX NAME="unpublishat" UNIQUE="false" FIELDS="unpublishat"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

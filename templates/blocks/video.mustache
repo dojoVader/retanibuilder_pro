@@ -1,0 +1,34 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retani_pro/blocks/video
+
+    Video.
+
+    Example context (json):
+    {"p": {"caption": ""}, "ratio": "16 / 9", "isembed": true, "isfile": false, "src": "https://www.youtube-nocookie.com/embed/x", "missing": false, "iframetitle": "Video"}
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<figure class="rpb-figure">
+    {{#isembed}}<div class="rpb-media rpb-embed" style="aspect-ratio:{{ratio}}"><iframe src="{{src}}" title="{{iframetitle}}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>{{/isembed}}
+    {{#isfile}}<div class="rpb-media" style="aspect-ratio:{{ratio}}"><video src="{{src}}" controls preload="metadata" title="{{iframetitle}}"></video></div>{{/isfile}}
+    {{#missing}}<div class="rpb-media rpb-placeholder" style="aspect-ratio:{{ratio}}">{{#str}} novideo, local_retani_pro {{/str}}</div>{{/missing}}
+    {{#p.caption}}<figcaption>{{p.caption}}</figcaption>{{/p.caption}}
+</figure>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}

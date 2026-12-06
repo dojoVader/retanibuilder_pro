@@ -1,0 +1,40 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retani_pro/blocks/features
+
+    Feature grid.
+
+    Example context (json):
+    {"p": {"eyebrow": "", "title": "Features", "intro": ""}, "cols": 3, "items": [{"title": "One", "text": "Text", "iconpath": "M5 12l5 5 9-10", "href": ""}]}
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<div class="rpb-section">
+    {{> local_retani_pro/blocks/section_head }}
+    <ul class="rpb-pgrid rpb-pcols-{{cols}}">
+        {{#items}}
+        <li class="rpb-feature">
+            <span class="rpb-feature-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{iconpath}}"></path></svg></span>
+            <h3 class="rpb-card-title">{{#href}}<a href="{{href}}">{{title}}</a>{{/href}}{{^href}}{{title}}{{/href}}</h3>
+            {{#text}}<p class="rpb-prose rpb-mutedc">{{text}}</p>{{/text}}
+        </li>
+        {{/items}}
+    </ul>
+</div>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}

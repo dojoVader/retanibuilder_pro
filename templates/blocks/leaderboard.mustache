@@ -1,0 +1,42 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retani_pro/blocks/leaderboard
+
+    Leaderboard.
+
+    Example context (json):
+    {"p": {"title": "Top learners"}, "unit": "completions", "hasrows": true, "loginneeded": false, "loginurl": "#", "rows": [{"rank": 1, "name": "Ada L.", "score": 4, "top": true, "initial": "A"}]}
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<div class="rpb-section">
+    {{#p.title}}<h2 class="rpb-section-title rpb-h-s">{{p.title}}</h2>{{/p.title}}
+    {{#loginneeded}}<p class="rpb-mutedc rpb-small"><a href="{{loginurl}}">{{#str}} leaderboardlogin, local_retani_pro {{/str}}</a></p>{{/loginneeded}}
+    {{^loginneeded}}
+    {{#hasrows}}
+    <ol class="rpb-rows rpb-leaders">
+        {{#rows}}
+        <li class="rpb-leader {{#top}}is-top{{/top}}"><span class="rpb-leader-rank rpb-mono">{{rank}}</span><span class="rpb-person-photo is-sm" aria-hidden="true"><span>{{initial}}</span></span><span class="rpb-flex">{{name}}</span><span class="rpb-mono">{{score}} <span class="rpb-mutedc rpb-small">{{unit}}</span></span></li>
+        {{/rows}}
+    </ol>
+    {{/hasrows}}
+    {{^hasrows}}<p class="rpb-mutedc rpb-small">{{#str}} noleaders, local_retani_pro {{/str}}</p>{{/hasrows}}
+    {{/loginneeded}}
+</div>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}
